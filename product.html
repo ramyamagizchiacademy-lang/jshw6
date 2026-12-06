@@ -1,0 +1,31 @@
+let product = {
+    name: "Mobile",
+    price: 15000,
+    quantity: 10
+};
+
+let handler = {
+    get(target, property) {
+        console.log("Read Operation: " + property);
+        return Reflect.get(target, property);
+    },
+
+    set(target, property, value) {
+        console.log("Write Operation: " + property + " = " + value);
+        return Reflect.set(target, property, value);
+    }
+};
+
+let proxy = new Proxy(product, handler);
+
+// Read
+console.log(proxy.name);
+console.log(proxy.price);
+
+// Write
+proxy.price = 18000;
+proxy.quantity = 15;
+
+// Updated values
+console.log(Reflect.get(proxy, "price"));
+console.log(Reflect.get(proxy, "quantity"));
